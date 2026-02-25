@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: ou_extractor_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/ou_results.db:/app/ou_results.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: ou_extractor_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
